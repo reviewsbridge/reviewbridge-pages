@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redirecting - ReviewBridge</title>
+  <script>
+    (function () {
+      var targetBase = "https://reviewbridge-nu.vercel.app";
+      var path = window.location.pathname || "/";
+      var prefix = "/reviewbridge-pages";
+      if (path.indexOf(prefix) === 0) {
+        path = path.slice(prefix.length) || "/";
+      }
+      if (path.length > 1 && path.charAt(path.length - 1) === "/") {
+        path = path.slice(0, -1);
+      }
+      window.location.replace(targetBase + path + window.location.search + window.location.hash);
+    })();
+  </script>
+</head>
+<body>
+  <p>Redirecting...</p>
+</body>
+</html>
